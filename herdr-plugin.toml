@@ -1,0 +1,96 @@
+id = "hunter.sidebar-place"
+name = "Sidebar place"
+version = "0.3.0"
+min_herdr_version = "0.9.0"
+description = "In-house sidebar headings, task lines, quiet timing, and activity order."
+platforms = ["linux", "macos"]
+
+[[startup]]
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh", "--restore-view"]
+
+[[actions]]
+id = "refresh"
+title = "Refresh sidebar"
+description = "Rewrite headings, task lines, and activity order from the current session."
+contexts = ["global"]
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[actions]]
+id = "clear"
+title = "Clear sidebar display tokens"
+description = "Remove this plugin's generated display values before disabling it."
+contexts = ["global"]
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh", "--clear"]
+
+[[events]]
+on = "pane.agent_detected"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "pane.agent_status_changed"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "pane.closed"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "pane.exited"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "pane.moved"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "pane.focused"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "tab.created"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "tab.closed"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "tab.moved"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "tab.renamed"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "tab.focused"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "workspace.created"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "workspace.closed"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
+
+[[events]]
+on = "workspace.renamed"
+platforms = ["linux", "macos"]
+command = ["sh", "run.sh"]
