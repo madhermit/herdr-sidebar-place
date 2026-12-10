@@ -3,6 +3,10 @@
 In-house Herdr sidebar for this setup. One plugin publishes the workspace
 headings, the task lines, the blank between groups, and alphabetical repo order.
 
+<img src="screenshot.png" alt="The sidebar: four spaces, then seven agents in repo order. Each agent shows its tab, its repo and its kind; a dot shows working, blocked or idle." width="300">
+
+The agents of a repo stay together, in alphabetical repo order. A workspace named after a repo, such as `acme-api batch 12-09 10:30`, comes after that repo. The screenshot is of a demo session: the repos and the agents are made up.
+
 Row colors and which tokens appear live in `~/.config/herdr/config.toml`.
 This directory only publishes the values.
 
