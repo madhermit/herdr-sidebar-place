@@ -38,6 +38,7 @@ PLACE = "hs_place"
 PLACE_DIM = "hs_place_dim"
 PLACE_MACHINE = "hs_place_machine"
 PLACE_KEY = "hs_place_key"
+NAME_WIDTH = 64
 SPACE = "hs_space_place"
 SPACE_DIM = "hs_space_place_dim"
 NO_REPO = "no repo"
@@ -116,7 +117,9 @@ def place_key(machine, heading, pane, tab_numbers, index):
     Agents in one repo keep tab order. The workspace id keeps two repos that
     share a name from mixing, and keeps the no-repo agents in a stable order.
     """
-    name = (heading or "").casefold().replace("/", " ")
+    # Spaces pad the name: a space sorts before each other character of a name,
+    # so "ibc-tool" comes before "ibc-tool batch" and "ibc-tool-old".
+    name = (heading or "").casefold().replace("/", " ").ljust(NAME_WIDTH)
     tab = f"{int(tab_numbers.get(pane.get('tab_id')) or 0):06d}"
     tail = f"{tab}/{index:04d}/{pane['pane_id']}"
     workspace = pane.get("workspace_id") or ""

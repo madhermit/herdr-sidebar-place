@@ -39,6 +39,17 @@ class RepoOrderTests(unittest.TestCase):
         self.assertLess(got["w2:p1"], got["w3:p1"])
         self.assertLess(got["w3:p1"], got["w1:p1"])
 
+    def test_a_repo_comes_before_a_workspace_named_after_it(self):
+        workspaces = [
+            {"workspace_id": "w2", "label": "ibc-tool batch 12-08 21:30"},
+            {"workspace_id": "w1", "label": "ibc-tool"},
+            {"workspace_id": "w3", "label": "ibc-tool-old"},
+        ]
+        panes = [pane("w2", "w2:p1", "t2"), pane("w1", "w1:p1", "t1"), pane("w3", "w3:p1", "t3")]
+        got = keys_for(panes, workspaces, {"t1": 1, "t2": 2, "t3": 3})
+        self.assertLess(got["w1:p1"], got["w2:p1"])
+        self.assertLess(got["w2:p1"], got["w3:p1"])
+
     def test_status_does_not_change_repo_order(self):
         workspaces = [
             {"workspace_id": "w1", "label": "sigfiling"},
