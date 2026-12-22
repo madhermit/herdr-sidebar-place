@@ -1,16 +1,53 @@
 # Sidebar place
 
-In-house Herdr sidebar for this setup. One plugin publishes the workspace
-headings, the task lines, the blank between groups, and alphabetical repo order.
+A Herdr sidebar that groups your agents. Each workspace has one heading, with its
+agents below it. The workspaces are in alphabetical order.
 
-<img src="screenshot.png" alt="The sidebar: four spaces, then seven agents in repo order. Each agent shows its tab, its repo and its kind; a dot shows working, blocked or idle." width="300">
+<img src="screenshot.png" alt="The sidebar: four spaces, then the agents in groups. Each group has a heading with the workspace and the machine, then one line for each agent with a mark, its task and its progress badge." width="300">
 
-The agents of a repo stay together, in alphabetical repo order. A workspace named after a repo, such as `acme-api batch 12-09 10:30`, comes after that repo. The screenshot is of a demo session: the repos and the agents are made up.
+A workspace with the name of a repo, such as `acme-api batch 10:30`, comes after that repo. The screenshot is of a demo session: the repos and the agents are made up.
 
-Row colors and which tokens appear live in `~/.config/herdr/config.toml`.
-This directory only publishes the values.
+## Install
+
+You need Herdr 0.9.1 or later, and Python 3.11 or later. The `python3` of macOS is 3.9, so install a newer one first, for example with `brew install python`.
+
+1. Install the plugin:
+
+   ```
+   herdr plugin install madhermit/herdr-sidebar-place
+   ```
+
+2. Copy the tables of [`sidebar-layout.toml`](sidebar-layout.toml) into `~/.config/herdr/config.toml`. Replace the `[ui.sidebar.agents]` and `[ui.sidebar.spaces]` tables that are there. The plugin publishes the values, but Herdr draws only the values that your rows name.
+
+3. Draw the sidebar:
+
+   ```
+   herdr plugin action invoke refresh --plugin hunter.sidebar-place
+   ```
+
+4. Select "reload config" in the Herdr menu. The header of the agents list then shows `alphabetical`.
+
+### More than one machine
+
+- Install the plugin on each machine, also on the one that you connect from. Each machine publishes the values of its own agents.
+- Put the layout in the config of the machine that you connect from. Herdr reads the rows there.
+- The machine that you select in the sidebar sets the order of the full list. If it does not have the plugin, Herdr uses `ui.agent_panel_sort`. Set that to `"spaces"` to keep the agents of a workspace together.
+
+### If the sidebar has no groups
+
+```
+herdr plugin log list --plugin hunter.sidebar-place
+```
+
+- The log shows an error: fix it, then do step 3 again.
+- The log shows `succeeded`, but there are no headings: the rows of step 2 are missing.
+
+## What it shows
 
 - A heading is the project name, then a dim machine word. Herdr inserts ` · `.
+- A task line ends with the progress badge of
+  [claude-kanban](https://github.com/madhermit/claude-kanban), such as `▦ 3/6`,
+  when that plugin runs in the agent. This plugin does not need it.
 - A space row is the workspace name only.
 - Task marks follow that machine's `ui.status_indicators`. Dots: `●` working,
   blocked, and done, `○` idle, `·` unknown. Symbols: `×` `◐` `✓` `○` `·`.
@@ -27,9 +64,6 @@ This directory only publishes the values.
   its repo. Agents inside a repo stay in tab order. `hs_place_key` still
   starts with the machine word, so two servers do not interleave.
 
-`prefix+comma` used to open the upstream settings popup. Repo order stays
-alphabetical, and the quiet delay stays 10 minutes, so that shortcut is not bound.
-
 ## Credit
 
 Task titles, the quiet timer, and the idea of sorting the agent list by
@@ -38,7 +72,7 @@ activity are adapted from
 The code in this directory is the part this sidebar uses. Logos, the settings
 popup, conversation-context popups, and the font build stay in that repository.
 
-Those portions are MIT licensed:
+Those portions have this MIT license:
 
 ```
 Copyright (c) 2026 moneycaringcoder
@@ -62,3 +96,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).

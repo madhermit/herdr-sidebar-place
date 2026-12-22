@@ -1,8 +1,8 @@
 id = "hunter.sidebar-place"
 name = "Sidebar place"
-version = "0.3.0"
-min_herdr_version = "0.9.0"
-description = "In-house sidebar headings, task lines, quiet timing, and activity order."
+version = "0.4.0"
+min_herdr_version = "0.9.1"
+description = "Groups the agents in the sidebar by workspace, with a task line for each agent."
 platforms = ["linux", "macos"]
 
 [[startup]]

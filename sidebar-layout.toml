@@ -1,0 +1,41 @@
+# The sidebar rows for this plugin. The plugin publishes the $hs_* tokens.
+# Herdr draws only the tokens that a row names.
+# Put this text in ~/.config/herdr/config.toml, in place of the tables with the same names.
+#
+# Agents: one heading for each workspace, then one task line for each agent.
+# $hs_gap is the blank row after the last agent of a heading.
+# $board is the progress badge of the claude-kanban plugin. Without that plugin, it is empty.
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  [
+    { token = "$hs_place", fg = "#d5c4a1", bold = true, dim = false },
+    { token = "$hs_place_dim", fg = "#d5c4a1", bold = true, dim = true },
+    { token = "$hs_place_machine", fg = "#d5c4a1", bold = false, dim = true },
+  ],
+  [
+    { token = "$hs_working", fg = "#fabd2f", dim = false },
+    { token = "$hs_working_dim", fg = "#928374", dim = true },
+    { token = "$hs_blocked", fg = "#fb4934", bold = true, dim = false },
+    { token = "$hs_blocked_dim", fg = "#928374", dim = true },
+    { token = "$hs_done", fg = "#8ec07c", dim = false },
+    { token = "$hs_done_dim", fg = "#928374", dim = true },
+    { token = "$hs_idle", fg = "#98971a", dim = false },
+    { token = "$hs_idle_dim", fg = "#928374", dim = true },
+    { token = "$hs_unknown", fg = "#928374", dim = false },
+    { token = "$hs_unknown_dim", fg = "#928374", dim = true },
+    { token = "$board", fg = "#d5c4a1", bold = false, dim = false },
+  ],
+  [{ token = "$hs_gap" }],
+]
+
+[ui.sidebar.spaces]
+row_gap = 0
+rows = [
+  [
+    "state_icon",
+    { token = "$hs_space_place", fg = "#d5c4a1", bold = false, dim = false },
+    { token = "$hs_space_place_dim", fg = "#d5c4a1", bold = false, dim = true },
+    "git_status",
+  ],
+]

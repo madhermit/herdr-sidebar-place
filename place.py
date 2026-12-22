@@ -26,8 +26,12 @@ import json
 import os
 import sys
 import time
-import tomllib
 from pathlib import Path
+
+if sys.version_info < (3, 11):
+    sys.exit(f"Sidebar place needs Python 3.11 or later. This python3 is {sys.version.split()[0]}.")
+
+import tomllib
 
 from inactivity import update_inactivity
 from rows import TASK_KEYS, DOTS, changed_tokens, desired_rows, indicator_marks
