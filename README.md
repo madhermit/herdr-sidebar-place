@@ -70,6 +70,10 @@ Do the steps of **Install**. Obey these rules:
 - A task line ends with the progress badge of
   [claude-kanban](https://github.com/madhermit/claude-kanban), such as `▦ 3/6`,
   when that plugin runs in the agent. This plugin does not need it.
+- An agent whose answer ends on a question shows as blocked, and an agent that
+  waits for a background job shows as working. Herdr shows both as idle.
+  claude-kanban (0.39.0 or later) gives these states in the token
+  `kanban_state`.
 - A space row is the workspace name only.
 - Task marks follow that machine's `ui.status_indicators`. Dots: `●` working,
   blocked, and done, `○` idle, `·` unknown. Symbols: `×` `◐` `✓` `○` `·`.

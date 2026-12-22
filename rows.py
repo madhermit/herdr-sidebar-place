@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import tomllib
+import unicodedata
 
 from activity_titles import activity_title
 
@@ -18,6 +19,8 @@ DOTS = {"working": "●", "blocked": "●", "done": "●", "idle": "○", "unkno
 SYMBOLS = {"working": "◐", "blocked": "×", "done": "✓", "idle": "○", "unknown": "·"}
 # A braille blank occupies a terminal cell but survives metadata trimming.
 BLANK = "\u2800"
+# Herdr keeps this many characters of a token.
+TOKEN_WIDTH = 80
 HISTORY = {
     "codex": (".codex/history.jsonl", "session_id", "text"),
     "claude": (".claude/history.jsonl", "sessionId", "display"),
@@ -145,8 +148,17 @@ def indicator_marks():
     return SYMBOLS if ui.get("status_indicators") == "symbols" else DOTS
 
 
+def stored(value):
+    """The token value as Herdr keeps it, so that a long title is not a change."""
+    if value is None:
+        return None
+    text = "".join(char for char in value.strip() if unicodedata.category(char) != "Cc")
+    return text[:TOKEN_WIDTH].strip() or None
+
+
 def changed_tokens(existing, desired):
-    return {key: value for key, value in desired.items() if existing.get(key) != value}
+    wanted = {key: stored(value) for key, value in desired.items()}
+    return {key: value for key, value in wanted.items() if existing.get(key) != value}
 
 
 def desired_rows(panes, workspaces, tabs, inactive_ids=frozenset(), inactive_pane_ids=frozenset(),

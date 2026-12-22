@@ -22,6 +22,7 @@ The last agent of each group publishes a braille blank so the next heading
 has a gap, including the last group on this server.
 """
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -42,7 +43,10 @@ PLACE = "hs_place"
 PLACE_DIM = "hs_place_dim"
 PLACE_MACHINE = "hs_place_machine"
 PLACE_KEY = "hs_place_key"
-NAME_WIDTH = 64
+KANBAN_STATE = "kanban_state"
+# Herdr keeps 80 characters of a token. The parts of the sort key must fit in it.
+MACHINE_WIDTH = 16
+NAME_WIDTH = 40
 SPACE = "hs_space_place"
 SPACE_DIM = "hs_space_place_dim"
 NO_REPO = "no repo"
@@ -120,14 +124,17 @@ def place_key(machine, heading, pane, tab_numbers, index):
 
     Agents in one repo keep tab order. The workspace id keeps two repos that
     share a name from mixing, and keeps the no-repo agents in a stable order.
+    A key that Herdr cuts loses these parts, and each refresh writes it again.
     """
     # Spaces pad the name: a space sorts before each other character of a name,
     # so "ibc-tool" comes before "ibc-tool batch" and "ibc-tool-old".
-    name = (heading or "").casefold().replace("/", " ").ljust(NAME_WIDTH)
-    tab = f"{int(tab_numbers.get(pane.get('tab_id')) or 0):06d}"
-    tail = f"{tab}/{index:04d}/{pane['pane_id']}"
+    name = (heading or "").casefold().replace("/", " ")[:NAME_WIDTH].ljust(NAME_WIDTH)
+    tab = f"{int(tab_numbers.get(pane.get('tab_id')) or 0):04d}"
     workspace = pane.get("workspace_id") or ""
-    return f"{machine}/{name}/{workspace}/{tail}"
+    if len(machine) > MACHINE_WIDTH:
+        # Two long names can start with the same characters.
+        machine = machine[:MACHINE_WIDTH - 5] + hashlib.sha256(machine.encode()).hexdigest()[:5]
+    return f"{machine}/{name}/{workspace}/{tab}/{index:04d}"
 
 
 def plan(panes, workspaces, tabs, tab_numbers, machine, inactive_ids=frozenset(),
@@ -246,6 +253,23 @@ def running_subagent_panes(panes):
     return found
 
 
+def show_kanban_state(panes):
+    """Panes with the state that Herdr cannot see on the screen.
+
+    The claude-kanban plugin publishes it: blocked when an answer ends on a
+    question, working when the agent waits for a background job. A state that
+    Herdr sees wins. The token stays when Claude exits, so it says nothing of a
+    different agent in the same pane.
+    """
+    shown = []
+    for pane in panes:
+        state = (pane.get("tokens") or {}).get(KANBAN_STATE)
+        if pane.get("agent") == "claude" and state in {"working", "blocked"} and pane.get("agent_status") not in {"working", "blocked"}:
+            pane = dict(pane, agent_status=state)
+        shown.append(pane)
+    return shown
+
+
 def apply_view(clear=False):
     source = "plugin:" + os.environ.get("HERDR_PLUGIN_ID", PLUGIN_ID)
     if clear:
@@ -271,6 +295,7 @@ def refresh(clear=False, restore_view=False):
     state.mkdir(parents=True, exist_ok=True)
     with Lock(state / "refresh.lock"):
         snapshot, panes = load_snapshot()
+        panes = show_kanban_state(panes)
         workspaces = snapshot["workspaces"]
         tabs = {tab["tab_id"]: tab.get("label") or "" for tab in snapshot.get("tabs", [])}
         tab_numbers = {tab["tab_id"]: tab.get("number") or 0 for tab in snapshot.get("tabs", [])}
