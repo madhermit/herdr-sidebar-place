@@ -42,6 +42,28 @@ herdr plugin log list --plugin hunter.sidebar-place
 - The log shows an error: fix it, then do step 3 again.
 - The log shows `succeeded`, but there are no headings: the rows of step 2 are missing.
 
+## Install with an agent
+
+Give this prompt to your agent:
+
+```
+Install the Herdr sidebar plugin from https://github.com/madhermit/herdr-sidebar-place. Obey "Notes for agents" in its README.
+```
+
+### Notes for agents
+
+Do the steps of **Install**. Obey these rules:
+
+- Check `herdr --version` and `python3 --version` first. If one is too old, tell the person, and stop.
+- Find out if a dotfiles tool makes `~/.config/herdr/config.toml`, for example yadm, chezmoi, or stow. If one does, edit the source file of that tool. An edit to the output is lost.
+- Make a backup of the config. Show the change to the person before you write it.
+- Replace only the `[ui.sidebar.agents]` and `[ui.sidebar.spaces]` tables. A `[ui.sidebar.agents.rows_by_agent]` table overrides the new rows. Ask the person before you remove it.
+- Run `herdr config check` after the edit.
+- Do not stop or restart the Herdr server. That stops the agents of the person.
+- After the refresh, read the plugin log. The last entry must show `succeeded`.
+- Ask the person to select "reload config" in the Herdr menu. Then ask if the headings show, because you cannot see the sidebar.
+- Ask if the person connects to other machines. Each one needs the plugin.
+
 ## What it shows
 
 - A heading is the project name, then a dim machine word. Herdr inserts ` · `.
