@@ -22,7 +22,7 @@ You need Herdr 0.9.1 or later, and Python 3.11 or later. The `python3` of macOS 
 3. Draw the sidebar:
 
    ```
-   herdr plugin action invoke refresh --plugin hunter.sidebar-place
+   herdr plugin action invoke refresh --plugin madhermit.sidebar-place
    ```
 
 4. Select "reload config" in the Herdr menu. The header of the agents list then shows `alphabetical`.
@@ -33,10 +33,21 @@ You need Herdr 0.9.1 or later, and Python 3.11 or later. The `python3` of macOS 
 - Put the layout in the config of the machine that you connect from. Herdr reads the rows there.
 - The machine that you select in the sidebar sets the order of the full list. If it does not have the plugin, Herdr uses `ui.agent_panel_sort`. Set that to `"spaces"` to keep the agents of a workspace together.
 
+### From version 0.4.1 or earlier
+
+Version 0.5.0 changed the ID of the plugin from `hunter.sidebar-place` to `madhermit.sidebar-place`. Remove the old plugin, then do steps 1 and 3:
+
+```
+herdr plugin action invoke clear --plugin hunter.sidebar-place
+herdr plugin uninstall hunter.sidebar-place
+```
+
+If you changed its `config.toml`, copy the file to the folder that `herdr plugin config-dir madhermit.sidebar-place` shows.
+
 ### If the sidebar has no groups
 
 ```
-herdr plugin log list --plugin hunter.sidebar-place
+herdr plugin log list --plugin madhermit.sidebar-place
 ```
 
 - The log shows an error: fix it, then do step 3 again.

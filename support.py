@@ -8,7 +8,7 @@ import socket
 import subprocess
 import tempfile
 
-PLUGIN_ID = "hunter.sidebar-place"
+PLUGIN_ID = "madhermit.sidebar-place"
 
 
 def herdr_binary():

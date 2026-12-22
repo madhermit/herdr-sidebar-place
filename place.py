@@ -363,7 +363,7 @@ def main():
     parser.add_argument("--restore-view", action="store_true", help="restore alphabetical order on startup")
     args = parser.parse_args()
     if not os.environ.get("HERDR_PLUGIN_STATE_DIR"):
-        raise SystemExit("Run through Herdr: herdr plugin action invoke refresh --plugin hunter.sidebar-place")
+        raise SystemExit("Run through Herdr: herdr plugin action invoke refresh --plugin madhermit.sidebar-place")
     refresh(args.clear, restore_view=args.restore_view)
 
 
